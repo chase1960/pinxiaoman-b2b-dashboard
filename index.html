@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>品小满 · 欧洲 B2B 获客作战看板</title>
+<style>
+  :root {
+    --navy:#0f2a4a; --navy2:#163d6b; --blue:#2f6fb0; --steel:#5b8dbf;
+    --gold:#c8a35c; --bg:#f4f6fa; --card:#ffffff; --line:#e3e8f0;
+    --green:#1f8a5b; --amber:#d98a1f; --red:#c0392b; --grey:#7b8794;
+    --tier-a:#1f8a5b; --tier-b:#2f6fb0; --tier-c:#8a94a3;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:#1d2b3a; font-size:14px; }
+  header { background:linear-gradient(120deg,var(--navy),var(--navy2)); color:#fff; padding:22px 32px 18px; }
+  header h1 { font-size:22px; letter-spacing:1px; display:flex; align-items:center; gap:10px; }
+  header h1::before { content:""; width:10px; height:26px; background:var(--gold); border-radius:2px; display:inline-block; }
+  header .meta { margin-top:8px; font-size:12.5px; color:#c7d6e8; display:flex; gap:24px; flex-wrap:wrap; }
+  .wrap { padding:24px 32px 60px; max-width:1440px; margin:0 auto; }
+  .kb-banner { background:#fff8ec; border:1px solid #ecd9b4; color:#7a5a1e; border-radius:10px;
+    padding:12px 18px; margin-bottom:20px; font-size:13px; display:flex; gap:12px; align-items:center; }
+  .kb-banner b { color:#5c430f; }
+  .kpis { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; margin-bottom:22px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+  .kpi .v { font-size:28px; font-weight:700; color:var(--navy); }
+  .kpi .l { font-size:12px; color:var(--grey); margin-top:4px; }
+  section.block { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px 24px; margin-bottom:20px; }
+  h2 { font-size:15px; color:var(--navy); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+  h2::before { content:""; width:5px; height:16px; background:var(--blue); border-radius:2px; }
+  .funnel .row { display:grid; grid-template-columns:230px 1fr 70px; align-items:center; gap:12px; margin-bottom:10px; }
+  .funnel .bar { height:26px; border-radius:6px; background:linear-gradient(90deg,var(--blue),var(--steel)); color:#fff;
+    display:flex; align-items:center; padding-left:10px; font-size:12px; min-width:46px; transition:width .4s; }
+  .funnel .cnt { text-align:right; font-weight:700; color:var(--navy); }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px; }
+  .dist li { list-style:none; display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:13px; }
+  .dist .name { width:92px; color:#3d4d60; }
+  .dist .track { flex:1; height:14px; background:#eef2f7; border-radius:4px; overflow:hidden; }
+  .dist .fill { height:100%; background:var(--steel); border-radius:4px; }
+  .dist .num { width:34px; text-align:right; font-weight:600; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; align-items:center; }
+  .filters button { border:1px solid var(--line); background:#fff; border-radius:18px; padding:6px 16px; cursor:pointer; font-size:13px; color:#3d4d60; }
+  .filters button.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .filters input { margin-left:auto; border:1px solid var(--line); border-radius:18px; padding:7px 16px; width:240px; font-size:13px; }
+  .cards { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .lead { border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:#fff; display:flex; flex-direction:column; gap:10px; }
+  .lead .top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+  .lead .name { font-size:15px; font-weight:700; color:var(--navy); }
+  .lead .eid { font-size:11.5px; color:var(--grey); margin-top:2px; }
+  .badges { display:flex; gap:6px; flex-wrap:wrap; }
+  .badge { font-size:11px; padding:2px 9px; border-radius:10px; font-weight:600; white-space:nowrap; }
+  .b-a { background:#e6f5ee; color:var(--tier-a); } .b-b { background:#e8f1fa; color:var(--tier-b); } .b-c { background:#eef0f3; color:var(--tier-c); }
+  .b-email { background:#fdf0e0; color:#b36d12; } .b-form { background:#ecebfa; color:#5a4db4; }
+  .b-research { background:#fdeceb; color:var(--red); } .b-blocked { background:#eeeeee; color:#666; }
+  .score-ring { font-size:12px; color:var(--grey); } .score-ring b { font-size:17px; color:var(--navy); }
+  .signal { font-size:12.5px; color:#445466; line-height:1.55; background:#f8fafc; border-left:3px solid var(--gold); padding:8px 10px; border-radius:0 6px 6px 0; }
+  .strat { font-size:12.5px; line-height:1.5; }
+  .strat .tpl { font-weight:700; color:var(--blue); margin-bottom:4px; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; }
+  .chip { font-size:10.5px; background:#f1f4f8; color:#5a6b7e; border-radius:8px; padding:2px 8px; }
+  .entries { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:2px; }
+  .entries button { border-radius:8px; padding:9px 6px; font-size:12.5px; cursor:pointer; border:1px solid; }
+  .btn-human { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .btn-ai { background:#fff; color:var(--blue); border-color:var(--steel); }
+  .panel { display:none; border-top:1px dashed var(--line); padding-top:10px; font-size:12px; line-height:1.6; }
+  .panel.open { display:block; }
+  .panel pre { white-space:pre-wrap; font-family:inherit; background:#f8fafc; border-radius:8px; padding:10px 12px; color:#33475c; max-height:300px; overflow:auto; }
+  .panel h4 { color:var(--navy); margin-bottom:6px; font-size:12.5px; }
+  .panel ul { padding-left:18px; color:#445466; }
+  .panel a { color:var(--blue); word-break:break-all; }
+  .tag-status { font-size:11px; padding:2px 8px; border-radius:8px; background:#fff4e0; color:#a86a12; font-weight:600; }
+  .drafts { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .draft-card { border:1px solid var(--line); border-radius:10px; padding:14px; background:#fbfcfe; }
+  .draft-card h3 { font-size:13px; color:var(--navy); margin-bottom:8px; }
+  .draft-card pre { white-space:pre-wrap; font-family:inherit; font-size:11.5px; color:#445466; max-height:260px; overflow:auto; line-height:1.55; }
+  footer { color:var(--grey); font-size:12px; text-align:center; margin-top:26px; line-height:1.8; }
+  @media (max-width:1100px){ .kpis{grid-template-columns:repeat(3,1fr)} .cards,.drafts,.grid3{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header>
+  <h1>品小满 · 欧洲 B2B 茶礼获客作战看板</h1>
+  <div class="meta">
+    <span id="m-src">数据源：—</span>
+    <span id="m-time">生成时间：—</span>
+    <span>状态：验证期干跑 · 全部外联人工审核后执行 · AI 不自动发信</span>
+  </div>
+</header>
+<div class="wrap">
+  <div class="kb-banner">
+    <span>📚</span>
+    <div><b>产品知识库（占位待补）：</b>话术草稿中的产品资质、产地等级、检测报告与品牌介绍将从 <code>knowledge-base/</code> 自动挂载；知识库未补齐前，所有涉及资质/产能/认证的表述统一保守措辞，禁止生成具体承诺。</div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section class="block">
+    <h2>转化漏斗（采集 → 通道 → 分层 → 策略 → 审核 → 发送）</h2>
+    <div class="funnel" id="funnel"></div>
+  </section>
+
+  <section class="block">
+    <h2>分布画像与人机分层校验</h2>
+    <div class="grid3">
+      <div><h3 style="font-size:13px;color:#3d4d60;margin-bottom:10px">人工分层 / 国家 / 通道</h3><div class="dist" id="dist-basic"></div></div>
+      <div><h3 style="font-size:13px;color:#3d4d60;margin-bottom:10px">社媒平台证据覆盖</h3><div class="dist" id="dist-platform"></div></div>
+      <div><h3 style="font-size:13px;color:#3d4d60;margin-bottom:10px">人机分层一致性（H 人工 / M 机器）</h3><div class="dist" id="dist-agree"></div></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>线索作战卡（每张卡含差异化策略与人工 / AI 双建联入口）</h2>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">全部</button>
+      <button data-f="A">A 有合作入口</button>
+      <button data-f="B">B 核实采购</button>
+      <button data-f="C">C 暂缓</button>
+      <button data-f="email">邮箱可直联</button>
+      <button data-f="form">表单通道</button>
+      <button data-f="research">待挖买手</button>
+      <input id="search" placeholder="搜索企业 / 编号 / 国家…">
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="block" id="ready-section">
+    <h2>人工已备初询草稿（来自调研表，均未发送）</h2>
+    <div class="drafts" id="drafts"></div>
+  </section>
+
+  <footer>
+    静态零依赖看板 · 双击 index.html 即可打开 · 真实快照 data.js 不入库（.gitignore），公开演示使用 data.sample.js 虚构数据<br>
+    后端对接：n8n 工作流写 Postgres，import_pipeline.py 生成同构快照 · 冷邮件遵守 UK PECR / EU GDPR，含退订机制，验证期每日≤5封
+  </footer>
+</div>
+
+<script src="data.js" onerror="var s=document.createElement('script');s.src='data.sample.js';document.head.appendChild(s);"></script>
+<script>
+const S = window.PXM_SNAPSHOT || { leads:[], totals:{}, funnel:[], ready_drafts:[] };
+const $ = id => document.getElementById(id);
+$('m-src').textContent = '数据源：' + (S.source_file || 'sample');
+$('m-time').textContent = '生成时间：' + (S.generated_at || '').replace('T',' ').slice(0,19) + ' UTC';
+
+const kpiDefs = [
+  ['leads','潜客总数'], ['with_email','邮箱可直联'], ['with_form','表单通道'],
+  ['research_needed','待挖买手'], ['blocked','通道阻断'], ['countries','覆盖国家']
+];
+$('kpis').innerHTML = kpiDefs.map(([k,l]) =>
+  `<div class="kpi"><div class="v">${S.totals[k] ?? 0}</div><div class="l">${l}</div></div>`).join('');
+
+const maxF = Math.max(1, ...S.funnel.map(f=>f.count));
+$('funnel').innerHTML = S.funnel.map(f =>
+  `<div class="row"><div>${f.stage}</div>
+   <div class="bar" style="width:${Math.max(6,f.count/maxF*100)}%">${Math.round(f.count/(S.totals.leads||1)*100)}%</div>
+   <div class="cnt">${f.count}</div></div>`).join('');
+
+function distList(obj, opt={}) {
+  const entries = Object.entries(obj);
+  const max = Math.max(1, ...entries.map(e=>e[1]));
+  return entries.map(([k,v]) =>
+    `<li><span class="name">${k}</span><span class="track"><span class="fill" style="width:${v/max*100}%;background:${opt.color||''}"></span></span><span class="num">${v}</span></li>`).join('');
+}
+const basic = {};
+Object.entries(S.grade_dist||{}).forEach(([k,v])=>basic['人工'+k+'类']=v);
+Object.entries(S.channel_dist||{}).forEach(([k,v])=>basic[{email:'邮箱',form:'表单',research:'挖买手',blocked:'阻断'}[k]||k]=v);
+Object.entries(S.country_dist||{}).forEach(([k,v])=>basic[k]=v);
+$('dist-basic').innerHTML = '<ul class="dist">'+distList(basic)+'</ul>';
+$('dist-platform').innerHTML = '<ul class="dist">'+distList(S.platform_dist||{})+'</ul>';
+$('dist-agree').innerHTML = '<ul class="dist">'+distList(S.grade_agreement||{}, {color:'var(--gold)'})+'</ul>';
+
+const channelName = {email:'邮箱直联',form:'表单申请',research:'买手挖掘',blocked:'通道阻断'};
+function leadCard(x) {
+  const mail = x.email ? `<div style="font-size:12px;color:#445466">📮 ${x.email}${x.all_emails&&x.all_emails.length>1?' 等'+x.all_emails.length+'个':''}</div>` : '';
+  const platforms = (x.platforms||[]).map(p=>`<span class="chip">${p}</span>`).join('');
+  return `<div class="lead" data-tier="${x.human_grade}" data-ch="${x.channel}" data-q="${(x.company_name+x.ext_id+x.country).toLowerCase()}">
+    <div class="top">
+      <div><div class="name">${x.company_name}</div><div class="eid">${x.ext_id} · ${x.country} · ${x.domain}</div></div>
+      <div class="badges">
+        <span class="badge b-${x.human_grade.toLowerCase()}">人工 ${x.human_grade}</span>
+        <span class="badge b-${x.machine_grade.toLowerCase()}">机器 ${x.machine_grade}</span>
+        <span class="badge b-${x.channel}">${channelName[x.channel]}</span>
+      </div>
+    </div>
+    <div class="score-ring">规则评分 <b>${x.score}</b> / 100 · <span class="tag-status">${x.status==='dormant'?'暂缓培育':'待人工审核'}</span></div>
+    ${mail}
+    <div class="signal">🔎 ${x.signals}</div>
+    <div class="strat"><div class="tpl">🎯 ${x.strategy_name}</div><div>下一步：${x.next_step}</div></div>
+    <div class="chips">${platforms}</div>
+    <div class="entries">
+      <button class="btn-human" onclick="toggle('h-${x.ext_id}')">👤 人工建联入口</button>
+      <button class="btn-ai" onclick="toggle('a-${x.ext_id}')">🤖 AI 草拟入口</button>
+    </div>
+    <div class="panel" id="h-${x.ext_id}">
+      <h4>人工执行清单（前期全部人工确认）</h4>
+      <ul>
+        <li>联系页：<a href="${x.contact_url}" target="_blank">${x.contact_url}</a></li>
+        <li>业务证据：<a href="${x.evidence_url}" target="_blank">${x.evidence_url}</a></li>
+        <li>${x.channel==='form'?'按 TPL-A-FORM 应答要点逐项核对后手动提交，禁止脚本自动填表':(x.channel==='research'?'按 TPL-B-RESEARCH 人工定位买手，LinkedIn 不做任何自动化':'核对收件邮箱职能（优先采购/合作信箱），人工发送审核后的邮件')}</li>
+        <li>发送后在 n8n 登记事件，5 个工作日无回复进入跟进序列</li>
+      </ul>
+    </div>
+    <div class="panel" id="a-${x.ext_id}">
+      <h4>AI 规则化草稿（生产环境由 LLM 结合产品知识库重写，仍需人工审核）</h4>
+      <pre>${x.template_subject&&x.template_subject!=='FORM_FILL_PLAYBOOK'&&x.template_subject!=='RESEARCH_PLAYBOOK'&&x.template_subject!=='NURTURE_PLAYBOOK'?'Subject: '+x.template_subject+'\n\n':''}${x.draft_preview}</pre>
+    </div>
+  </div>`;
+}
+function render() {
+  const f = document.querySelector('#filters button.on')?.dataset.f || 'all';
+  const q = $('search').value.trim().toLowerCase();
+  const list = S.leads.filter(x => {
+    const okF = f==='all' || x.human_grade===f || x.channel===f;
+    return okF && (!q || (x.company_name+x.ext_id+x.country).toLowerCase().includes(q));
+  });
+  $('cards').innerHTML = list.map(leadCard).join('') || '<div style="color:#888;padding:20px">无匹配线索</div>';
+}
+$('filters').addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('on'));
+  e.target.classList.add('on'); render();
+});
+$('search').addEventListener('input', render);
+window.toggle = id => { const p = $(id); p.classList.toggle('open'); };
+render();
+
+$('drafts').innerHTML = (S.ready_drafts||[]).map(d =>
+  `<div class="draft-card"><h3>→ ${d.target}</h3><div style="font-size:12px;color:var(--blue);margin-bottom:6px">${d.subject}</div>
+   <pre>${d.body}</pre><div style="font-size:11px;color:var(--grey);margin-top:8px">期望回复：${d.expected_reply}</div></div>`).join('')
+  || '<div style="color:#888">演示样例数据不含人工草稿</div>';
+</script>
+</body>
+</html>
