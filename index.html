@@ -3,230 +3,500 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>品小满 · 欧洲 B2B 获客作战看板</title>
+<title>品小满 · 欧洲 B2B 获客增长平台</title>
 <style>
-  :root {
-    --navy:#0f2a4a; --navy2:#163d6b; --blue:#2f6fb0; --steel:#5b8dbf;
-    --gold:#c8a35c; --bg:#f4f6fa; --card:#ffffff; --line:#e3e8f0;
-    --green:#1f8a5b; --amber:#d98a1f; --red:#c0392b; --grey:#7b8794;
-    --tier-a:#1f8a5b; --tier-b:#2f6fb0; --tier-c:#8a94a3;
-  }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:#1d2b3a; font-size:14px; }
-  header { background:linear-gradient(120deg,var(--navy),var(--navy2)); color:#fff; padding:22px 32px 18px; }
-  header h1 { font-size:22px; letter-spacing:1px; display:flex; align-items:center; gap:10px; }
-  header h1::before { content:""; width:10px; height:26px; background:var(--gold); border-radius:2px; display:inline-block; }
-  header .meta { margin-top:8px; font-size:12.5px; color:#c7d6e8; display:flex; gap:24px; flex-wrap:wrap; }
-  .wrap { padding:24px 32px 60px; max-width:1440px; margin:0 auto; }
-  .kb-banner { background:#fff8ec; border:1px solid #ecd9b4; color:#7a5a1e; border-radius:10px;
-    padding:12px 18px; margin-bottom:20px; font-size:13px; display:flex; gap:12px; align-items:center; }
-  .kb-banner b { color:#5c430f; }
-  .kpis { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; margin-bottom:22px; }
-  .kpi { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
-  .kpi .v { font-size:28px; font-weight:700; color:var(--navy); }
-  .kpi .l { font-size:12px; color:var(--grey); margin-top:4px; }
-  section.block { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px 24px; margin-bottom:20px; }
-  h2 { font-size:15px; color:var(--navy); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
-  h2::before { content:""; width:5px; height:16px; background:var(--blue); border-radius:2px; }
-  .funnel .row { display:grid; grid-template-columns:230px 1fr 70px; align-items:center; gap:12px; margin-bottom:10px; }
-  .funnel .bar { height:26px; border-radius:6px; background:linear-gradient(90deg,var(--blue),var(--steel)); color:#fff;
-    display:flex; align-items:center; padding-left:10px; font-size:12px; min-width:46px; transition:width .4s; }
-  .funnel .cnt { text-align:right; font-weight:700; color:var(--navy); }
-  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px; }
-  .dist li { list-style:none; display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:13px; }
-  .dist .name { width:92px; color:#3d4d60; }
-  .dist .track { flex:1; height:14px; background:#eef2f7; border-radius:4px; overflow:hidden; }
-  .dist .fill { height:100%; background:var(--steel); border-radius:4px; }
-  .dist .num { width:34px; text-align:right; font-weight:600; }
-  .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; align-items:center; }
-  .filters button { border:1px solid var(--line); background:#fff; border-radius:18px; padding:6px 16px; cursor:pointer; font-size:13px; color:#3d4d60; }
-  .filters button.on { background:var(--navy); color:#fff; border-color:var(--navy); }
-  .filters input { margin-left:auto; border:1px solid var(--line); border-radius:18px; padding:7px 16px; width:240px; font-size:13px; }
-  .cards { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
-  .lead { border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:#fff; display:flex; flex-direction:column; gap:10px; }
-  .lead .top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
-  .lead .name { font-size:15px; font-weight:700; color:var(--navy); }
-  .lead .eid { font-size:11.5px; color:var(--grey); margin-top:2px; }
-  .badges { display:flex; gap:6px; flex-wrap:wrap; }
-  .badge { font-size:11px; padding:2px 9px; border-radius:10px; font-weight:600; white-space:nowrap; }
-  .b-a { background:#e6f5ee; color:var(--tier-a); } .b-b { background:#e8f1fa; color:var(--tier-b); } .b-c { background:#eef0f3; color:var(--tier-c); }
-  .b-email { background:#fdf0e0; color:#b36d12; } .b-form { background:#ecebfa; color:#5a4db4; }
-  .b-research { background:#fdeceb; color:var(--red); } .b-blocked { background:#eeeeee; color:#666; }
-  .score-ring { font-size:12px; color:var(--grey); } .score-ring b { font-size:17px; color:var(--navy); }
-  .signal { font-size:12.5px; color:#445466; line-height:1.55; background:#f8fafc; border-left:3px solid var(--gold); padding:8px 10px; border-radius:0 6px 6px 0; }
-  .strat { font-size:12.5px; line-height:1.5; }
-  .strat .tpl { font-weight:700; color:var(--blue); margin-bottom:4px; }
-  .chips { display:flex; gap:6px; flex-wrap:wrap; }
-  .chip { font-size:10.5px; background:#f1f4f8; color:#5a6b7e; border-radius:8px; padding:2px 8px; }
-  .entries { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:2px; }
-  .entries button { border-radius:8px; padding:9px 6px; font-size:12.5px; cursor:pointer; border:1px solid; }
-  .btn-human { background:var(--navy); color:#fff; border-color:var(--navy); }
-  .btn-ai { background:#fff; color:var(--blue); border-color:var(--steel); }
-  .panel { display:none; border-top:1px dashed var(--line); padding-top:10px; font-size:12px; line-height:1.6; }
-  .panel.open { display:block; }
-  .panel pre { white-space:pre-wrap; font-family:inherit; background:#f8fafc; border-radius:8px; padding:10px 12px; color:#33475c; max-height:300px; overflow:auto; }
-  .panel h4 { color:var(--navy); margin-bottom:6px; font-size:12.5px; }
-  .panel ul { padding-left:18px; color:#445466; }
-  .panel a { color:var(--blue); word-break:break-all; }
-  .tag-status { font-size:11px; padding:2px 8px; border-radius:8px; background:#fff4e0; color:#a86a12; font-weight:600; }
-  .drafts { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-  .draft-card { border:1px solid var(--line); border-radius:10px; padding:14px; background:#fbfcfe; }
-  .draft-card h3 { font-size:13px; color:var(--navy); margin-bottom:8px; }
-  .draft-card pre { white-space:pre-wrap; font-family:inherit; font-size:11.5px; color:#445466; max-height:260px; overflow:auto; line-height:1.55; }
-  footer { color:var(--grey); font-size:12px; text-align:center; margin-top:26px; line-height:1.8; }
-  @media (max-width:1100px){ .kpis{grid-template-columns:repeat(3,1fr)} .cards,.drafts,.grid3{grid-template-columns:1fr} }
+:root{
+  --pine:#12352b; --pine2:#1d4d3f; --pine3:#2a6352; --gold:#b8924a; --gold-soft:#e7d9bd;
+  --paper:#f5f2ea; --card:#ffffff; --ink:#1d2723; --muted:#68756f; --line:#e7e2d6;
+  --red:#a23a2e; --red-bg:#f8ecea; --amber:#a9741a; --amber-bg:#faf2e0;
+  --green:#2f7d5b; --green-bg:#e9f4ee; --blue:#355c7d; --blue-bg:#ebf1f6; --grey-bg:#f0eee7;
+  --shadow:0 1px 3px rgba(18,53,43,.07),0 6px 22px rgba(18,53,43,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--paper);color:var(--ink);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-weight:700;line-height:1.3}
+a{color:var(--pine3);text-decoration:none}
+a:hover{text-decoration:underline}
+.app{display:flex;min-height:100vh}
+.side{width:232px;flex-shrink:0;background:linear-gradient(180deg,var(--pine),#0c261f);color:#dfe9e4;
+  padding:22px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px;border-bottom:1px solid rgba(255,255,255,.1)}
+.brand .seal{width:38px;height:38px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;
+  font-family:"Songti SC",serif;color:var(--gold);font-size:18px;flex-shrink:0}
+.brand b{font-family:"Songti SC",serif;font-size:17px;letter-spacing:2px;display:block}
+.brand small{color:#93aaa1;font-size:10px;letter-spacing:2px}
+.nav{margin-top:14px;display:flex;flex-direction:column;gap:3px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;cursor:pointer;
+  background:transparent;color:#b9cbc3;padding:10px 12px;border-radius:9px;font-size:13.5px;font-family:inherit;transition:.15s}
+.nav button .ico{width:18px;text-align:center;opacity:.85}
+.nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav button.active{background:var(--gold);color:#1a241f;font-weight:600}
+.side .foot{margin-top:18px;padding:10px 12px;font-size:11px;color:#7e968d;border-top:1px solid rgba(255,255,255,.08)}
+.main{flex:1;min-width:0;padding:22px 28px 60px}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.topbar h1{font-size:23px;color:var(--pine)}
+.topbar .sub{color:var(--muted);font-size:12.5px;margin-top:3px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600}
+.pill.real{background:var(--green-bg);color:var(--green);border:1px solid #c6e0d2}
+.pill.demo{background:var(--amber-bg);color:var(--amber);border:1px solid #ecd9ad}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.card h3{font-size:15.5px;color:var(--pine);margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 .hint{font-family:inherit;font-size:11.5px;color:var(--muted);font-weight:400}
+.kpi .label{color:var(--muted);font-size:12px;display:flex;justify-content:space-between}
+.kpi .num{font-size:30px;font-weight:700;color:var(--pine);font-family:Georgia,"Songti SC",serif;margin-top:2px}
+.kpi .num small{font-size:13px;color:var(--muted);font-weight:400;margin-left:3px}
+.kpi .delta{font-size:11.5px;color:var(--muted);margin-top:4px}
+.kpi.accent{background:linear-gradient(135deg,var(--pine),var(--pine3));border:0}.kpi.accent .label,.kpi.accent .num,.kpi.accent .delta{color:#eaf2ee}
+.kpi.gold{background:linear-gradient(135deg,#8a6a2e,var(--gold));border:0}.kpi.gold .label,.kpi.gold .num,.kpi.gold .delta{color:#fbf6ea}
+.bar-row{display:grid;grid-template-columns:92px 1fr 42px;align-items:center;gap:10px;margin:9px 0;font-size:12.5px}
+.bar-row .k{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{height:9px;background:var(--grey-bg);border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--pine3),var(--gold));border-radius:6px}
+.bar-row .v{text-align:right;font-weight:600;color:var(--pine)}
+.funnel .fstep{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;margin:10px 0}
+.fstep .idx{width:26px;height:26px;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.fstep .fname{font-size:13px;margin-bottom:4px}
+.fstep .ftrack{height:10px;background:var(--grey-bg);border-radius:6px;overflow:hidden}
+.fstep .ffill{height:100%;background:linear-gradient(90deg,var(--pine),var(--pine3));border-radius:6px}
+.fstep .fcount{font-weight:700;color:var(--pine);min-width:52px;text-align:right}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;background:var(--grey-bg);
+  color:#46524d;margin:2px 4px 2px 0;border:1px solid var(--line)}
+.chip.gold{background:var(--gold-soft);color:#6e531d;border-color:#ddc99f}
+.chip.green{background:var(--green-bg);color:var(--green);border-color:#c6e0d2}
+.chip.red{background:var(--red-bg);color:var(--red);border-color:#e6c6c1}
+.chip.blue{background:var(--blue-bg);color:var(--blue);border-color:#c7d8e4}
+.badge{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 7px;border-radius:6px;
+  font-size:11.5px;font-weight:700;margin-right:5px}
+.bA{background:var(--pine);color:#fff}.bB{background:var(--blue);color:#fff}.bC{background:#9aa5a0;color:#fff}
+.bm{background:#fff;border:1px dashed var(--gold);color:var(--amber)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:1px solid var(--line);background:#fff;padding:8px 16px;border-radius:999px;cursor:pointer;
+  font-size:13px;color:var(--muted);font-family:inherit}
+.tabs button .n{font-weight:700;margin-left:5px}
+.tabs button.on{background:var(--pine);color:#fff;border-color:var(--pine)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.controls input,.controls select{padding:8px 12px;border:1px solid var(--line);border-radius:9px;font-size:13px;
+  background:#fff;color:var(--ink);font-family:inherit}
+.controls input[type=search]{min-width:240px;flex:1;max-width:360px}
+.lead{border:1px solid var(--line);border-radius:13px;background:#fff;margin-bottom:13px;overflow:hidden;box-shadow:var(--shadow)}
+.lead-head{padding:15px 18px;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:10px}
+.lead-head:hover{background:#fbf9f4}
+.lead-title{font-size:14.5px;font-weight:700;color:var(--pine)}
+.lead-meta{color:var(--muted);font-size:12px;margin-top:3px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.lead-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.urg{font-size:11px;padding:2px 9px;border-radius:999px;font-weight:600}
+.urg.high{background:var(--red-bg);color:var(--red)}.urg.medium{background:var(--amber-bg);color:var(--amber)}.urg.low{background:var(--grey-bg);color:var(--muted)}
+.lead-body{display:none;border-top:1px solid var(--line);padding:16px 18px;background:#fcfbf7}
+.lead.open .lead-body{display:block}
+.lb-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+@media(max-width:1000px){.lb-grid{grid-template-columns:1fr}}
+.lb-block h4{font-size:12.5px;color:var(--pine);margin:10px 0 5px;letter-spacing:.5px}
+.lb-block h4:first-child{margin-top:0}
+.lb-block p,.lb-block li{font-size:12.8px;color:#33403a}
+.lb-block ul{padding-left:18px}.lb-block li{margin:4px 0}
+.draft{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);
+  border-radius:8px;padding:12px;font-size:12.3px;max-height:260px;overflow-y:auto;color:#3a4640}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.btn{padding:8px 16px;border-radius:9px;border:1px solid var(--pine);background:var(--pine);color:#fff;
+  cursor:pointer;font-size:12.8px;font-family:inherit;font-weight:600}
+.btn.ghost{background:#fff;color:var(--pine)}.btn.gold{background:var(--gold);border-color:var(--gold)}
+.btn:disabled{opacity:.6;cursor:default}
+.match-item{border:1px solid var(--line);border-radius:9px;padding:9px 12px;margin:7px 0;background:#fff}
+.match-item .top{display:flex;justify-content:space-between;font-weight:600;font-size:12.8px;gap:8px}
+.score{color:var(--gold);font-family:Georgia,serif;white-space:nowrap}
+.conf{font-size:10.5px;padding:1px 7px;border-radius:99px;margin-left:6px}
+.conf.high{background:var(--green-bg);color:var(--green)}.conf.medium{background:var(--amber-bg);color:var(--amber)}.conf.low{background:var(--grey-bg);color:var(--muted)}
+.gap{background:var(--red-bg);border:1px solid #e6c6c1;color:#7c2c22;border-radius:8px;padding:8px 11px;font-size:12px;margin:6px 0}
+.q{background:var(--blue-bg);border:1px solid #c7d8e4;color:#28485f;border-radius:8px;padding:8px 11px;font-size:12px;margin:6px 0}
+.persona{border-top:4px solid var(--pine)}
+.persona.pan{border-color:var(--blue)}.persona.nur{border-color:#9aa5a0}.persona.c{border-color:var(--gold)}
+.persona .big{font-size:26px;font-weight:700;color:var(--pine);font-family:Georgia,serif}
+.persona ul{padding-left:18px;margin-top:8px}.persona li{margin:5px 0;font-size:12.8px}
+.dmd{display:grid;grid-template-columns:1fr auto;gap:8px;border:1px solid var(--line);border-radius:11px;
+  padding:13px 16px;margin-bottom:10px;background:#fff}
+.dmd .txt{font-size:13px;margin:5px 0;color:#33403a}
+.dmd .src{font-size:11.5px;color:var(--muted)}
+.alert{border-radius:10px;padding:12px 15px;font-size:12.6px;margin-bottom:10px}
+.alert.red{background:var(--red-bg);border:1px solid #e6c6c1;color:#7c2c22}
+.alert.amber{background:var(--amber-bg);border:1px solid #ecd9ad;color:#7a5513}
+.alert.green{background:var(--green-bg);border:1px solid #c6e0d2;color:#235e44}
+.series-banner{display:flex;gap:14px;align-items:center;padding:15px 18px;border-radius:13px;color:#eef4f0;
+  background:linear-gradient(120deg,var(--pine),var(--pine3));margin-bottom:14px}
+.series-banner.gold{background:linear-gradient(120deg,#7a5c26,var(--gold))}
+.series-banner.young{background:linear-gradient(120deg,#5d4054,#a06b86)}
+.series-banner h3{color:#fff;margin:0}.series-banner p{font-size:12px;opacity:.9;margin:3px 0}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:13px}
+.prod{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:7px}
+.prod .cn{font-family:"Songti SC",serif;font-size:16px;font-weight:700;color:var(--pine)}
+.prod .en{font-size:11px;color:var(--muted)}
+.prod .wt{font-size:11.5px;color:var(--gold);font-weight:700}
+.warn{font-size:11.5px;color:var(--red);background:var(--red-bg);border-radius:7px;padding:6px 9px}
+.seq{border:1px solid var(--line);border-radius:13px;padding:16px 18px;background:#fff;margin-bottom:14px}
+.seq h4{color:var(--pine);font-size:14.5px;margin-bottom:3px}
+.seq .apply{color:var(--muted);font-size:12px;margin-bottom:12px}
+.step{display:grid;grid-template-columns:52px 1fr;gap:12px;position:relative;padding-bottom:16px}
+.step:before{content:"";position:absolute;left:21px;top:22px;bottom:0;width:2px;background:var(--line)}
+.step:last-child:before{display:none}
+.day{width:44px;height:26px;border-radius:8px;background:var(--pine);color:#fff;display:grid;place-items:center;
+  font-size:11.5px;font-weight:700;z-index:1}
+.step .body b{font-size:13px}.step .body p{font-size:12.3px;color:var(--muted);margin:2px 0}
+.step .owner{font-size:11px;color:var(--gold);font-weight:600}
+details.tpl{border:1px solid var(--line);border-radius:10px;background:#fff;margin:8px 0;padding:0 14px}
+details.tpl summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:13px;color:var(--pine)}
+details.tpl .body{padding:0 0 14px;white-space:pre-wrap;font-size:12.3px;color:#3a4640}
+.select-lead{width:100%;max-width:560px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;font-size:13px;background:#fff;margin-bottom:16px;font-family:inherit}
+.empty{text-align:center;color:var(--muted);padding:40px 0;font-size:13px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:5px 12px;font-size:12.6px;margin:6px 0}
+.kv dt{color:var(--muted)}.kv dd{color:#2c3833}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--pine);color:#fff;
+  padding:10px 22px;border-radius:999px;font-size:13px;box-shadow:var(--shadow);opacity:0;transition:.25s;pointer-events:none;z-index:99}
+.toast.show{opacity:1}
+code{background:var(--grey-bg);padding:1px 6px;border-radius:5px;font-size:11.5px}
+@media(max-width:820px){.app{flex-direction:column}.side{width:100%;height:auto;position:static}.nav{flex-direction:row;overflow-x:auto}.main{padding:16px}}
 </style>
 </head>
 <body>
-<header>
-  <h1>品小满 · 欧洲 B2B 茶礼获客作战看板</h1>
-  <div class="meta">
-    <span id="m-src">数据源：—</span>
-    <span id="m-time">生成时间：—</span>
-    <span>状态：验证期干跑 · 全部外联人工审核后执行 · AI 不自动发信</span>
-  </div>
-</header>
-<div class="wrap">
-  <div class="kb-banner">
-    <span>📚</span>
-    <div><b>产品知识库（占位待补）：</b>话术草稿中的产品资质、产地等级、检测报告与品牌介绍将从 <code>knowledge-base/</code> 自动挂载；知识库未补齐前，所有涉及资质/产能/认证的表述统一保守措辞，禁止生成具体承诺。</div>
-  </div>
-
-  <div class="kpis" id="kpis"></div>
-
-  <section class="block">
-    <h2>转化漏斗（采集 → 通道 → 分层 → 策略 → 审核 → 发送）</h2>
-    <div class="funnel" id="funnel"></div>
-  </section>
-
-  <section class="block">
-    <h2>分布画像与人机分层校验</h2>
-    <div class="grid3">
-      <div><h3 style="font-size:13px;color:#3d4d60;margin-bottom:10px">人工分层 / 国家 / 通道</h3><div class="dist" id="dist-basic"></div></div>
-      <div><h3 style="font-size:13px;color:#3d4d60;margin-bottom:10px">社媒平台证据覆盖</h3><div class="dist" id="dist-platform"></div></div>
-      <div><h3 style="font-size:13px;color:#3d4d60;margin-bottom:10px">人机分层一致性（H 人工 / M 机器）</h3><div class="dist" id="dist-agree"></div></div>
-    </div>
-  </section>
-
-  <section class="block">
-    <h2>线索作战卡（每张卡含差异化策略与人工 / AI 双建联入口）</h2>
-    <div class="filters" id="filters">
-      <button class="on" data-f="all">全部</button>
-      <button data-f="A">A 有合作入口</button>
-      <button data-f="B">B 核实采购</button>
-      <button data-f="C">C 暂缓</button>
-      <button data-f="email">邮箱可直联</button>
-      <button data-f="form">表单通道</button>
-      <button data-f="research">待挖买手</button>
-      <input id="search" placeholder="搜索企业 / 编号 / 国家…">
-    </div>
-    <div class="cards" id="cards"></div>
-  </section>
-
-  <section class="block" id="ready-section">
-    <h2>人工已备初询草稿（来自调研表，均未发送）</h2>
-    <div class="drafts" id="drafts"></div>
-  </section>
-
-  <footer>
-    静态零依赖看板 · 双击 index.html 即可打开 · 真实快照 data.js 不入库（.gitignore），公开演示使用 data.sample.js 虚构数据<br>
-    后端对接：n8n 工作流写 Postgres，import_pipeline.py 生成同构快照 · 冷邮件遵守 UK PECR / EU GDPR，含退订机制，验证期每日≤5封
-  </footer>
-</div>
-
-<script src="data.js" onerror="var s=document.createElement('script');s.src='data.sample.js';document.head.appendChild(s);"></script>
-<script>
-const S = window.PXM_SNAPSHOT || { leads:[], totals:{}, funnel:[], ready_drafts:[] };
-const $ = id => document.getElementById(id);
-$('m-src').textContent = '数据源：' + (S.source_file || 'sample');
-$('m-time').textContent = '生成时间：' + (S.generated_at || '').replace('T',' ').slice(0,19) + ' UTC';
-
-const kpiDefs = [
-  ['leads','潜客总数'], ['with_email','邮箱可直联'], ['with_form','表单通道'],
-  ['research_needed','待挖买手'], ['blocked','通道阻断'], ['countries','覆盖国家']
-];
-$('kpis').innerHTML = kpiDefs.map(([k,l]) =>
-  `<div class="kpi"><div class="v">${S.totals[k] ?? 0}</div><div class="l">${l}</div></div>`).join('');
-
-const maxF = Math.max(1, ...S.funnel.map(f=>f.count));
-$('funnel').innerHTML = S.funnel.map(f =>
-  `<div class="row"><div>${f.stage}</div>
-   <div class="bar" style="width:${Math.max(6,f.count/maxF*100)}%">${Math.round(f.count/(S.totals.leads||1)*100)}%</div>
-   <div class="cnt">${f.count}</div></div>`).join('');
-
-function distList(obj, opt={}) {
-  const entries = Object.entries(obj);
-  const max = Math.max(1, ...entries.map(e=>e[1]));
-  return entries.map(([k,v]) =>
-    `<li><span class="name">${k}</span><span class="track"><span class="fill" style="width:${v/max*100}%;background:${opt.color||''}"></span></span><span class="num">${v}</span></li>`).join('');
-}
-const basic = {};
-Object.entries(S.grade_dist||{}).forEach(([k,v])=>basic['人工'+k+'类']=v);
-Object.entries(S.channel_dist||{}).forEach(([k,v])=>basic[{email:'邮箱',form:'表单',research:'挖买手',blocked:'阻断'}[k]||k]=v);
-Object.entries(S.country_dist||{}).forEach(([k,v])=>basic[k]=v);
-$('dist-basic').innerHTML = '<ul class="dist">'+distList(basic)+'</ul>';
-$('dist-platform').innerHTML = '<ul class="dist">'+distList(S.platform_dist||{})+'</ul>';
-$('dist-agree').innerHTML = '<ul class="dist">'+distList(S.grade_agreement||{}, {color:'var(--gold)'})+'</ul>';
-
-const channelName = {email:'邮箱直联',form:'表单申请',research:'买手挖掘',blocked:'通道阻断'};
-function leadCard(x) {
-  const mail = x.email ? `<div style="font-size:12px;color:#445466">📮 ${x.email}${x.all_emails&&x.all_emails.length>1?' 等'+x.all_emails.length+'个':''}</div>` : '';
-  const platforms = (x.platforms||[]).map(p=>`<span class="chip">${p}</span>`).join('');
-  return `<div class="lead" data-tier="${x.human_grade}" data-ch="${x.channel}" data-q="${(x.company_name+x.ext_id+x.country).toLowerCase()}">
-    <div class="top">
-      <div><div class="name">${x.company_name}</div><div class="eid">${x.ext_id} · ${x.country} · ${x.domain}</div></div>
-      <div class="badges">
-        <span class="badge b-${x.human_grade.toLowerCase()}">人工 ${x.human_grade}</span>
-        <span class="badge b-${x.machine_grade.toLowerCase()}">机器 ${x.machine_grade}</span>
-        <span class="badge b-${x.channel}">${channelName[x.channel]}</span>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="seal">满</div><div><b>品小满</b><small>PINXIAOMAN GROWTH</small></div></div>
+    <nav class="nav" id="nav">
+      <button data-route="overview" class="active"><span class="ico">▦</span>增长总览</button>
+      <button data-route="leads"><span class="ico">◎</span>客户池</button>
+      <button data-route="persona"><span class="ico">☷</span>用户画像</button>
+      <button data-route="demand"><span class="ico">≡</span>需求池</button>
+      <button data-route="products"><span class="ico">❖</span>产品知识库</button>
+      <button data-route="match"><span class="ico">⇄</span>智能匹配</button>
+      <button data-route="sequence"><span class="ico">↝</span>触达序列</button>
+    </nav>
+    <div class="foot">验证期：AI 只起草与整理，所有外发人工确认；不自动提交表单、不自动加社交好友。</div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="pageTitle">增长总览</h1>
+        <div class="sub" id="pageSub"></div>
       </div>
+      <div id="dataPill"></div>
     </div>
-    <div class="score-ring">规则评分 <b>${x.score}</b> / 100 · <span class="tag-status">${x.status==='dormant'?'暂缓培育':'待人工审核'}</span></div>
-    ${mail}
-    <div class="signal">🔎 ${x.signals}</div>
-    <div class="strat"><div class="tpl">🎯 ${x.strategy_name}</div><div>下一步：${x.next_step}</div></div>
-    <div class="chips">${platforms}</div>
-    <div class="entries">
-      <button class="btn-human" onclick="toggle('h-${x.ext_id}')">👤 人工建联入口</button>
-      <button class="btn-ai" onclick="toggle('a-${x.ext_id}')">🤖 AI 草拟入口</button>
+    <div id="app"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+if(!window.PXM_SNAPSHOT){document.write('<script src="data.sample.js"><\/script>');}
+</script>
+<script>
+(function(){
+"use strict";
+const D=window.PXM_SNAPSHOT;
+if(!D){document.getElementById('app').innerHTML='<div class="empty">数据未生成：请先运行 python scripts/build_platform_data.py</div>';return;}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TITLES={overview:['增长总览','采集 → 通道 → 分层 → 匹配 → 人工审核触达 的实时漏斗'],
+ leads:['客户池','核心 B / 泛 B / 培育分池，人工分层优先于机器评分'],
+ persona:['用户画像','按市场、通道、渠道与需求标签聚合；人机分歧双标签保留'],
+ demand:['需求池','客户表达的品类、认证、OEM、礼赠、餐饮需求与社媒信号'],
+ products:['产品知识库','来自 28 页产品册的结构化 SKU；认证/MOQ/OEM 未证实前禁止 AI 承诺'],
+ match:['智能匹配','需求标签 + BM25 产品检索 + 能力缺口与澄清问题'],
+ sequence:['触达序列','不同池/通道的节奏、熔断与回信路由；验证期全部人工放行']};
+const state={route:'overview',pool:'core_b',q:'',country:'ALL',matchId:null,demandType:'ALL'};
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800);}
+function bars(obj){
+  const e=Object.entries(obj||{}).filter(([k,v])=>k&&v).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const max=Math.max(1,...e.map(x=>x[1]));
+  if(!e.length)return '<div class="empty">暂无数据</div>';
+  return e.map(([k,v])=>`<div class="bar-row"><span class="k" title="${esc(k)}">${esc(k)}</span>
+    <div class="bar-track"><div class="bar-fill" style="width:${Math.round(v/max*100)}%"></div></div><span class="v">${v}</span></div>`).join('');
+}
+function chip(t,cls){return `<span class="chip ${cls||''}">${esc(t)}</span>`;}
+function gradeBadges(l){return `<span class="badge b${l.human_grade||'C'}">人 ${esc(l.human_grade||'-')}</span>
+  <span class="badge bm" title="机器评分">机 ${esc(l.machine_grade||'-')}${l.score?(' · '+l.score):''}</span>`;}
+function countryOptions(selected){
+  const cs=Object.keys(D.distributions.country||{}).sort();
+  return `<option value="ALL">全部国家</option>`+cs.map(c=>`<option value="${c}" ${c===selected?'selected':''}>${c}</option>`).join('');
+}
+function viewOverview(){
+  const k=D.kpi,f=D.funnel||[];
+  const poolData=[['核心B',k.core_b,'#12352b'],['泛B',k.pan_b,'#355c7d'],['培育',k.nurture,'#9aa5a0']];
+  const tot=Math.max(1,k.total);let acc=0;
+  const conic=poolData.map(([n,v,c])=>{const a0=acc/tot*360;acc+=v;const a1=acc/tot*360;return `${c} ${a0}deg ${a1}deg`;}).join(',');
+  const radar=Object.values(D.radar_health||{});
+  const rOk=radar.filter(x=>x.ok).length,rFail=radar.length-rOk;
+  return `
+  <div class="grid g4">
+    <div class="card kpi accent"><div class="label">潜客总数</div><div class="num">${k.total}</div><div class="delta">${esc(D.source_file||'欧洲社媒潜客表')}</div></div>
+    <div class="card kpi"><div class="label">核心 B（A类）</div><div class="num">${k.core_b}</div><div class="delta">泛B ${k.pan_b} · 培育 ${k.nurture}</div></div>
+    <div class="card kpi gold"><div class="label">待人工审核</div><div class="num">${k.pending_review==null?'-':k.pending_review}</div><div class="delta">已自动发送 ${k.sent}（验证期为0）</div></div>
+    <div class="card kpi"><div class="label">可达通道</div><div class="num">${(k.with_email||0)+(k.with_form||0)}</div><div class="delta">邮箱 ${k.with_email} · 表单 ${k.with_form} · 待研究 ${k.research} · 受阻 ${k.blocked}</div></div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card" style="grid-column:span 2">
+      <h3>转化漏斗 <span class="hint">第5步后必须人工审核，不自动外发</span></h3>
+      <div class="funnel">${f.map((s,i)=>{const mx=(f[0]&&f[0].count)||1;return `<div class="fstep">
+        <div class="idx">${i+1}</div><div><div class="fname">${esc(s.stage)}</div>
+        <div class="ftrack"><div class="ffill" style="width:${Math.max(3,s.count/mx*100)}%"></div></div></div>
+        <div class="fcount">${s.count}</div></div>`;}).join('')}</div>
     </div>
-    <div class="panel" id="h-${x.ext_id}">
-      <h4>人工执行清单（前期全部人工确认）</h4>
-      <ul>
-        <li>联系页：<a href="${x.contact_url}" target="_blank">${x.contact_url}</a></li>
-        <li>业务证据：<a href="${x.evidence_url}" target="_blank">${x.evidence_url}</a></li>
-        <li>${x.channel==='form'?'按 TPL-A-FORM 应答要点逐项核对后手动提交，禁止脚本自动填表':(x.channel==='research'?'按 TPL-B-RESEARCH 人工定位买手，LinkedIn 不做任何自动化':'核对收件邮箱职能（优先采购/合作信箱），人工发送审核后的邮件')}</li>
-        <li>发送后在 n8n 登记事件，5 个工作日无回复进入跟进序列</li>
-      </ul>
+    <div class="card">
+      <h3>客户池结构</h3>
+      <div style="display:flex;align-items:center;gap:18px">
+        <div style="width:120px;height:120px;border-radius:50%;background:conic-gradient(${conic});flex-shrink:0;position:relative">
+          <div style="position:absolute;inset:22px;background:#fff;border-radius:50%;display:grid;place-items:center;text-align:center">
+            <div><b style="font-size:20px;color:var(--pine)">${k.total}</b><div style="font-size:10px;color:var(--muted)">家</div></div></div></div>
+        <div>${poolData.map(([n,v,c])=>`<div style="margin:7px 0"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${c};margin-right:7px"></span>${n} <b>${v}</b></div>`).join('')}</div>
+      </div>
+      <div style="margin-top:14px;font-size:12px;color:var(--muted)">需求池 <b style="color:var(--pine)">${D.demand_pool.length}</b> 条 · 产品匹配 <b style="color:var(--pine)">${k.matched_leads}</b> 条 A/B · SKU <b style="color:var(--pine)">${k.products}</b></div>
     </div>
-    <div class="panel" id="a-${x.ext_id}">
-      <h4>AI 规则化草稿（生产环境由 LLM 结合产品知识库重写，仍需人工审核）</h4>
-      <pre>${x.template_subject&&x.template_subject!=='FORM_FILL_PLAYBOOK'&&x.template_subject!=='RESEARCH_PLAYBOOK'&&x.template_subject!=='NURTURE_PLAYBOOK'?'Subject: '+x.template_subject+'\n\n':''}${x.draft_preview}</pre>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>国家/地区分布</h3>${bars(D.distributions.country)}</div>
+    <div class="card"><h3>建联通道分布</h3>${bars(D.distributions.channel)}</div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>社媒/平台来源</h3>${bars(D.distributions.platform)}</div>
+    <div class="card"><h3>需求标签频次</h3>${bars(D.distributions.tag_freq)}</div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>需求雷达源健康 <span class="hint">免费公开源；新闻索引不等于采购意向，全部需人工核验</span></h3>
+    ${radar.length?`<div style="font-size:12.5px;margin-bottom:8px">成功 ${rOk} 组 · 失败/受限 ${rFail} 组；雷达信号 <b>${k.radar_signals}</b> 条。LinkedIn/XING 无合规免费接口，必须人工；生产建议 F5Bot / Google Alerts / OpenMagpie 自建。</div>
+      <details class="tpl"><summary>查看各查询源状态</summary><div class="body">${Object.entries(D.radar_health).map(([q,v])=>`${esc(q)}: ${v.ok?('OK '+v.results+' 条'):esc(v.error||'fail')}`).join('\n')}</div></details>`
+      :'<div class="empty">未运行雷达：python scripts/social_radar.py</div>'}
+  </div>`;
+}
+function leadCard(l){
+  const ms=(l.matches||[]).map(m=>`<div class="match-item">
+      <div class="top"><span>${esc(m.name_cn||m.sku_internal)} <span class="conf ${m.confidence}">${{high:'高匹配',medium:'中',low:'弱'}[m.confidence]||m.confidence}</span></span>
+      <span class="score">${m.score}</span></div>
+      <div style="font-size:11.5px;color:var(--muted);margin:3px 0">${esc((m.flavor_tags||[]).join(' / '))} · ${esc(m.weight_g?m.weight_g+'g':'规格待核')}</div>
+      <div style="font-size:11.5px">${(m.reasons||[]).map(r=>chip(r,'green')).join('')}</div>
+      ${(m.spec_warnings||[]).map(w=>`<div class="warn">⚠ ${esc(w)}</div>`).join('')}
+    </div>`).join('') || '<div class="empty">无强匹配，需人工澄清品类</div>';
+  return `<div class="lead" data-lead="${esc(l.id)}">
+    <div class="lead-head" data-toggle="${esc(l.id)}">
+      <div>
+        <div class="lead-title">${esc(l.company)} <span style="color:var(--muted);font-weight:400;font-size:12px">${esc(l.id)} · ${esc(l.country||'')}</span></div>
+        <div class="lead-meta">
+          <span>通道：${esc(l.channel)} ${l.email?('· '+esc(l.email)):(l.contact_url?'· 表单/联系页':'')}</span>
+          <span>策略：${esc(l.strategy_name||l.strategy_id||'-')}</span>
+          ${l.website?`<a href="${esc(String(l.website).startsWith('http')?l.website:'https://'+l.website)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">官网 ↗</a>`:''}
+        </div>
+      </div>
+      <div class="lead-right">${gradeBadges(l)}<span class="urg ${l.urgency}">${{high:'高优先',medium:'中',low:'低'}[l.urgency]}</span></div>
+    </div>
+    <div class="lead-body">
+      <div class="lb-grid">
+        <div class="lb-block">
+          <h4>客户信号与判断</h4><p>${esc(l.signals||'')}</p>
+          <h4>切入角度</h4><p>${esc(l.angle||'')}</p>
+          <h4>下一步（系统建议）</h4><p>${esc(l.next_step||'')}</p>
+          <h4>需求标签</h4><div>${(l.demand_types||[]).map(t=>chip(t,'blue')).join('')}${(l.platforms||[]).map(p=>chip(p)).join('')}</div>
+          ${(l.questions||[]).length?`<h4>沟通中要澄清</h4>${l.questions.map(q=>`<div class="q">？ ${esc(q)}</div>`).join('')}`:''}
+          ${(l.gaps||[]).map(g=>`<div class="gap">⛔ ${esc(g)}</div>`).join('')}
+        </div>
+        <div class="lb-block">
+          <h4>产品匹配（知识库）</h4>${ms}
+          <h4>AI 邮件草稿（待人工审核，验证期不自动发送）</h4>
+          <div class="draft" id="draft-${esc(l.id)}">${esc(l.template_subject?('Subject: '+l.template_subject+'\n\n'):'')}${esc(l.draft||'（该分层暂无英文草稿，可在 templates 中补充）')}</div>
+          <div class="actions">
+            <button class="btn" data-approve="${esc(l.id)}">✓ 审核通过并交给业务员</button>
+            <button class="btn ghost" data-copy="${esc(l.id)}">复制草稿</button>
+            <button class="btn ghost" data-seq="${esc(l.sequence_id)}">查看节奏</button>
+          </div>
+          <p style="font-size:11px;color:var(--muted);margin-top:9px">人工入口：业务员在自己的邮箱/CRM 修改发送；提成与归属不变，系统只做记录与提醒。</p>
+        </div>
+      </div>
     </div>
   </div>`;
 }
-function render() {
-  const f = document.querySelector('#filters button.on')?.dataset.f || 'all';
-  const q = $('search').value.trim().toLowerCase();
-  const list = S.leads.filter(x => {
-    const okF = f==='all' || x.human_grade===f || x.channel===f;
-    return okF && (!q || (x.company_name+x.ext_id+x.country).toLowerCase().includes(q));
-  });
-  $('cards').innerHTML = list.map(leadCard).join('') || '<div style="color:#888;padding:20px">无匹配线索</div>';
+function viewLeads(){
+  const list=D.pools[state.pool]||[];
+  const q=state.q.trim().toLowerCase();
+  const filtered=list.filter(l=>(state.country==='ALL'||l.country===state.country)&&
+    (!q||[l.company,l.email,l.signals,l.angle,l.id].join(' ').toLowerCase().includes(q)));
+  const tabs=[['core_b','核心 B'],['pan_b','泛 B'],['nurture','培育/暂缓']];
+  return `
+  <div class="tabs">${tabs.map(([k,n])=>`<button data-pool="${k}" class="${state.pool===k?'on':''}">${n}<span class="n">${(D.pools[k]||[]).length}</span></button>`).join('')}</div>
+  <div class="controls">
+    <input type="search" id="q" placeholder="搜索公司 / 邮箱 / 信号…" value="${esc(state.q)}">
+    <select id="country">${countryOptions(state.country)}</select>
+  </div>
+  <div>${filtered.length?filtered.map(leadCard).join(''):'<div class="empty">当前筛选下没有线索</div>'}</div>`;
 }
-$('filters').addEventListener('click', e => {
-  if (e.target.tagName !== 'BUTTON') return;
-  document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('on'));
-  e.target.classList.add('on'); render();
+function viewPersona(){
+  const k=D.kpi,g=D.grade_agreement||{};
+  const radarN=D.demand_pool.filter(x=>x.source&&String(x.source).indexOf('radar')===0).length;
+  const cards=[
+    {cls:'',t:'核心 B · 进口商/品牌商/大渠道',n:k.core_b,def:'人工 A 层：品类匹配强、有采购/供应商入口，验证期优先英国',
+     pts:['职能邮箱（purchase/sourcing/partner）或官方供应商申请表','关注点：供应商资质、品类匹配、认证与样品流程','打法：供应商准入首询，3 触点，不报价不群发','序列 SEQ-CORE-B-EMAIL / FORM']},
+    {cls:'pan',t:'泛 B · 批发/餐饮/礼品/区域渠道',n:k.pan_b,def:'人工 B 层：有渠道但匹配或通道待确认，小 B 与礼品定制为主',
+     pts:['食品批发、餐饮服务、企业礼品、精品零售','关注点：稳定口味、小规格/袋泡、定制标签、毛利','打法：低压力问题 + 人工社交互动，背调后推进','序列 SEQ-PAN-B-LIGHT']},
+    {cls:'nur',t:'培育/暂缓 · C 类',n:k.nurture,def:'匹配弱、通道缺失或合规条件未满足（如有机资质未证实）',
+     pts:['不冷邮、不占用业务员首屏','记录重新激活条件：证书/品类/采购周期','客户主动回信立即升级','序列 SEQ-NURTURE-C']},
+    {cls:'c',t:'C 端需求池 · 社区/内容信号',n:radarN,def:'公开讨论中的口味与场景信号，不直接成单',
+     pts:['用于选品、内容选题与冷饮/调味茶趋势验证','只做合规人工互动，不硬广、不刷私信','高频需求反哺产品组合与话术','序列 SEQ-C-COMMUNITY']}
+  ];
+  return `
+  <div class="grid g2">${cards.map(c=>`<div class="card persona ${c.cls}">
+    <h3>${esc(c.t)}</h3><div class="big">${c.n}<small style="font-size:13px;color:var(--muted)"> 个对象</small></div>
+    <p style="color:var(--muted);font-size:12.5px">${esc(c.def)}</p>
+    <ul>${c.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`).join('')}</div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>人工分层 vs 机器评分</h3>
+      <p style="font-size:13px">一致 <b style="color:var(--green)">${g.agree==null?'-':g.agree}</b> · 分歧 <b style="color:var(--amber)">${g.disagree==null?'-':g.disagree}</b></p>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:8px">产品规则：<b>人工分层优先</b>，机器分仅用于排序与提示；分歧线索双徽章并列，由业务员复核。</p>
+      <div style="margin-top:12px">${bars(D.distributions.grade_human)}</div>
+    </div>
+    <div class="card"><h3>机器评分分布（参考）</h3>${bars(D.distributions.grade_machine)}
+      <h3 style="margin-top:18px">策略分布</h3>${bars(D.distributions.strategy)}</div>
+  </div>`;
+}
+function viewDemand(){
+  const types=['ALL',...new Set(D.demand_pool.flatMap(x=>x.types||[]))];
+  const list=D.demand_pool.filter(x=>state.demandType==='ALL'||(x.types||[]).includes(state.demandType));
+  return `
+  <div class="controls"><select id="dtype">${types.map(t=>`<option value="${esc(t)}" ${t===state.demandType?'selected':''}>${t==='ALL'?'全部需求类型':esc(t)}</option>`).join('')}</select>
+  <span style="color:var(--muted);font-size:12px">共 ${list.length} 条；社媒条目需人工核验，不自动外联</span></div>
+  ${list.map(x=>`<div class="dmd">
+    <div>
+      <div>${(x.types||[]).map((t,i)=>chip(t,i===0?'gold':'blue')).join('')}
+        <span class="src">${esc(x.source)}${x.lead_id?(' · '+esc(x.lead_id)):''} · ${esc(x.company||'')}${x.country?(' · '+esc(x.country)):''}</span></div>
+      <div class="txt">${esc(x.text||'')}</div>
+      <div class="src">状态：${esc(x.status)} · 通道：${esc(x.channel||'-')}</div>
+    </div>
+    <div style="text-align:right;display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+      <span class="urg ${x.urgency}">${{high:'高',medium:'中',low:'低'}[x.urgency]||'-'}</span>
+      ${x.url?`<a class="btn ghost" style="padding:5px 12px;font-size:12px" href="${esc(x.url)}" target="_blank" rel="noopener">查看来源 ↗</a>`:''}
+    </div></div>`).join('')||'<div class="empty">暂无需求</div>'}`;
+}
+function viewProducts(){
+  const p=D.products,b=p.brand,c=p.compliance||{};
+  const seriesCls={NEWBLE_06:'',MINI_MAX:'gold',YOUNG:'young'};
+  return `
+  <div class="card" style="margin-bottom:16px">
+    <h3>${esc(b.name_cn||'品小满')} <span class="hint">${esc(b.name_en||'')}${b.company?(' · '+esc(b.company)):''}${b.founded?(' · 创立 '+esc(b.founded)):''}</span></h3>
+    <p style="font-size:12.8px;color:#3a4640">${esc(b.positioning||'')}</p>
+    <div style="margin-top:8px">${(b.social_cn||[]).length?chip('国内：'+b.social_cn.join(' / ')):''}${(b.social_global||[]).length?chip('海外：'+b.social_global.join(' / '),'gold'):''}</div>
+  </div>
+  <div class="alert red">⛔ <b>欧盟营销合规：</b>${esc(c.health_claims||'')}</div>
+  <div class="alert amber">📄 <b>认证状态：</b>${esc(c.certifications||'')}</div>
+  <div class="alert amber">💰 <b>B2B 条款：</b>${esc(c.b2b_terms||'')}</div>
+  <div class="alert green">🏷 <b>标签/过敏原：</b>${esc(c.allergen_labeling||'')}</div>
+  ${(p.series||[]).map(s=>`<div class="series-banner ${seriesCls[s.id]||''}"><div style="flex:1">
+      <h3>${esc(s.name_cn)}</h3><p>${esc(s.tier||'')} ${s.packaging?('· '+esc(s.packaging)):''}</p>
+      <div style="margin-top:6px">${(s.b2b_tags||[]).map(t=>`<span class="chip" style="background:rgba(255,255,255,.16);color:#fff;border-color:transparent">${esc(t)}</span>`).join('')}</div>
+    </div></div>`).join('')}
+  <div class="prod-grid">${(p.items||[]).map(x=>`<div class="prod">
+      <div class="cn">${esc(x.name_cn)}</div><div class="en">${esc(x.name_en)}</div>
+      <div class="wt">${esc(x.tea_subtype_cn)} · ${x.weight_g?x.weight_g+'g':'克重待核'}</div>
+      <div>${(x.flavor_tags||[]).slice(0,4).map(t=>chip(t,'green')).join('')}</div>
+      <div style="font-size:11.8px;color:var(--muted)">场景：${esc((x.scenario_tags||[]).join('、'))}</div>
+      ${x.is_hero?chip('★ '+x.is_hero,'gold'):''}
+      ${(x.spec_warnings||[]).map(w=>`<div class="warn">⚠ ${esc(w)}</div>`).join('')}
+      <div style="font-size:10.8px;color:#9aa5a0">证据页：${(x.evidence_pages||[]).join(',')||'-'} · ${esc(x.sku_internal)}</div>
+    </div>`).join('')}</div>
+  <div class="card" style="margin-top:16px"><h3>本产品册未覆盖（需品小满补充）</h3>
+    <ul style="padding-left:20px">${(p.not_in_catalog||[]).map(x=>`<li style="margin:6px 0;font-size:12.8px">${esc(x)}</li>`).join('')}</ul>
+    <p style="margin-top:10px;font-size:12.5px">1000 SKU 价目表按 <code>knowledge-base/skus-import-template.csv</code> 整理，运行
+      <code>python scripts/import_products.py 价目表.xlsx</code> 批量导入；MOQ/价格/认证/OEM 未确认前 AI 不写入邮件。</p>
+  </div>`;
+}
+function viewMatch(){
+  const abs=D.pools.core_b.concat(D.pools.pan_b);
+  if(!state.matchId&&abs.length)state.matchId=abs[0].id;
+  const l=abs.find(x=>x.id===state.matchId);
+  return `
+  <select class="select-lead" id="matchSel">${abs.map(x=>`<option value="${esc(x.id)}" ${x.id===state.matchId?'selected':''}>${esc(x.id)} · ${esc(x.company)}（${esc(x.human_grade)}类）</option>`).join('')}</select>
+  ${l?`<div class="grid g2">
+    <div class="card"><h3>需求抽取</h3>
+      <div>${(l.demand_types||[]).map(t=>chip(t,'blue')).join('')}</div>
+      <h4 style="margin:14px 0 5px;color:var(--pine)">原始信号</h4><p style="font-size:12.8px">${esc(l.signals)}</p>
+      <h4 style="margin:14px 0 5px;color:var(--pine)">澄清问题</h4>
+      ${(l.questions||[]).map(q=>`<div class="q">？ ${esc(q)}</div>`).join('')}
+      ${(l.gaps||[]).map(g=>`<div class="gap">⛔ ${esc(g)}</div>`).join('')}
+    </div>
+    <div class="card"><h3>推荐产品 Top ${(l.matches||[]).length}</h3>
+      ${(l.matches||[]).length?l.matches.map((m,i)=>`<div class="match-item">
+        <div class="top"><span>${i+1}. ${esc(m.name_cn)} <span style="color:var(--muted);font-weight:400">${esc(m.name_en)}</span>
+          <span class="conf ${m.confidence}">${{high:'高',medium:'中',low:'弱'}[m.confidence]}</span></span><span class="score">${m.score}</span></div>
+        <div style="margin:5px 0">${(m.reasons||[]).map(r=>chip(r,'green')).join('')}</div>
+        <div style="font-size:11.8px;color:var(--muted)">${esc((m.flavor_tags||[]).join(' / '))} · ${m.weight_g?m.weight_g+'g':'规格待核'} · ${esc(m.series_id)}</div>
+        ${(m.spec_warnings||[]).map(w=>`<div class="warn">⚠ ${esc(w)}</div>`).join('')}
+      </div>`).join(''):'<div class="empty">无候选，先澄清品类</div>'}
+    </div></div>`:'<div class="empty">无 A/B 线索</div>'}`;
+}
+function viewSequence(){
+  const s=D.sequences||{},rules=s.global_rules||{},rr=s.reply_routing||{};
+  const tpls=(D.templates&&(D.templates.templates||D.templates))||[];
+  const tplArr=Array.isArray(tpls)?tpls:Object.values(tpls);
+  return `
+  <div class="alert green"><b>验证期铁律：</b>${esc(rules.validation_period||'所有外发人工确认')}</div>
+  <div class="grid g2">
+    <div class="card"><h3>发送与熔断</h3><div class="kv">
+      <dt>域名</dt><dd>${esc(rules.sending_domain||'-')}</dd>
+      <dt>熔断阈值</dt><dd>${esc(JSON.stringify(rules.circuit_breakers||{}))}</dd>
+      <dt>停发条件</dt><dd>${(rules.stop_conditions||[]).map(x=>esc(x)).join('；')}</dd>
+      <dt>归属</dt><dd>${esc(rules.human_ownership||'-')}</dd>
+    </div></div>
+    <div class="card"><h3>回信路由</h3>${Object.entries(rr).map(([k,v])=>`<div class="q"><b>${esc(k)}</b>：${esc(v)}</div>`).join('')}</div>
+  </div>
+  <div style="margin-top:16px">${(s.sequences||[]).map(q=>`<div class="seq">
+    <h4>${esc(q.id)} · ${esc(q.channel)}</h4>
+    <div class="apply">${esc(q.applies_to||'')}${q.fallback?('｜兜底：'+esc(q.fallback)):''}</div>
+    ${(q.steps||[]).map(st=>`<div class="step"><div class="day">D+${st.day}</div><div class="body">
+      <b>${esc(st.goal)}</b><p>${esc(st.template&&st.template!=='NONE'?('模板 '+st.template+' · '):'')}${esc(st.owner||'')}</p></div></div>`).join('')}
+    <div style="font-size:11.5px;color:var(--muted)">最大触点 ${q.max_touches} 次</div>
+  </div>`).join('')}</div>
+  <div class="card"><h3>话术模板（${tplArr.length}）</h3>
+    ${tplArr.map(t=>`<details class="tpl"><summary>${esc(t.id)} · ${esc(t.name)} <span style="color:var(--muted);font-weight:400">(${esc(t.for_tier||'')}/${esc(t.for_channel||'')})</span></summary>
+      <div class="body"><b>Subject:</b> ${esc(t.subject||'')}\n\n${esc(t.body||'')}</div></details>`).join('')}
+  </div>`;
+}
+const VIEWS={overview:viewOverview,leads:viewLeads,persona:viewPersona,demand:viewDemand,products:viewProducts,match:viewMatch,sequence:viewSequence};
+function render(){
+  $('#pageTitle').textContent=TITLES[state.route][0];
+  $('#pageSub').textContent=TITLES[state.route][1];
+  $('#dataPill').innerHTML=D.real_data
+    ?`<span class="pill real"><span class="dot"></span>真实数据 · ${esc((D.generated_at||'').replace('T',' '))}</span>`
+    :`<span class="pill demo"><span class="dot"></span>DEMO 虚构数据</span>`;
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.route===state.route));
+  $('#app').innerHTML=(VIEWS[state.route]||viewOverview)();
+}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.route=b.dataset.route;history.replaceState(null,'','#'+state.route);render();window.scrollTo(0,0);});
+window.addEventListener('hashchange',()=>{const r=location.hash.replace('#','');if(VIEWS[r]){state.route=r;render();}});
+$('#app').addEventListener('click',e=>{
+  const t=e.target;
+  const tog=t.closest('[data-toggle]');
+  if(tog){tog.closest('.lead').classList.toggle('open');return;}
+  const pool=t.closest('[data-pool]');
+  if(pool){state.pool=pool.dataset.pool;render();return;}
+  const cp=t.closest('[data-copy]');
+  if(cp){const el=document.getElementById('draft-'+cp.dataset.copy);
+    const txt=el?el.innerText:'';
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast('草稿已复制，可粘贴到邮箱'));}
+    else{const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);document.execCommand('copy');toast('已复制');}
+    return;}
+  const ap=t.closest('[data-approve]');
+  if(ap){ap.disabled=true;ap.textContent='✓ 已标记待业务员发送（本地状态）';toast('已进入人工发送队列，验证期不会自动发信');return;}
+  if(t.closest('[data-seq]')){state.route='sequence';render();}
 });
-$('search').addEventListener('input', render);
-window.toggle = id => { const p = $(id); p.classList.toggle('open'); };
+$('#app').addEventListener('input',e=>{if(e.target.id==='q'){state.q=e.target.value;
+  render();const q=$('#q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}});
+$('#app').addEventListener('change',e=>{
+  if(e.target.id==='country'){state.country=e.target.value;render();}
+  if(e.target.id==='dtype'){state.demandType=e.target.value;render();}
+  if(e.target.id==='matchSel'){state.matchId=e.target.value;render();}
+});
+const initial=location.hash.replace('#','');if(VIEWS[initial])state.route=initial;
 render();
-
-$('drafts').innerHTML = (S.ready_drafts||[]).map(d =>
-  `<div class="draft-card"><h3>→ ${d.target}</h3><div style="font-size:12px;color:var(--blue);margin-bottom:6px">${d.subject}</div>
-   <pre>${d.body}</pre><div style="font-size:11px;color:var(--grey);margin-top:8px">期望回复：${d.expected_reply}</div></div>`).join('')
-  || '<div style="color:#888">演示样例数据不含人工草稿</div>';
+})();
 </script>
 </body>
 </html>
