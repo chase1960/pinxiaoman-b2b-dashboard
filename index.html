@@ -186,6 +186,24 @@ code{background:var(--grey-bg);padding:1px 6px;border-radius:5px;font-size:11.5p
   .audit-banner{border:1px solid #d6e5ef;background:linear-gradient(180deg,#f7fbff,#edf6fc);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:12.5px;line-height:1.55;color:#365b73}
   .audit-banner b{color:#0b3b66}
   .audit-stats{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+  .chan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:13px}
+  .chan{border:1px solid var(--line);border-radius:13px;background:#fff;padding:15px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}
+  .chan-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .chan-title{font-family:"Songti SC",serif;font-size:16px;font-weight:800;color:var(--pine)}
+  .chan-tags{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
+  .chan h4{margin:0;font-size:11.5px;letter-spacing:.5px;color:var(--pine)}
+  .chan ul{margin:0;padding-left:17px;font-size:12.3px;line-height:1.55;color:#33403a}
+  .chan li{margin:3px 0}
+  .chan .use{background:#f6f3ea;border:1px solid #e6ddc8;border-radius:9px;padding:8px 10px;font-size:12.3px}
+  .chan .meta{font-size:11.3px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+  .env-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.8px;background:var(--grey-bg);padding:2px 6px;border-radius:5px;margin:2px 3px 0 0;display:inline-block}
+  .road-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+  @media(max-width:1000px){.road-grid{grid-template-columns:1fr}}
+  .road{border-left:4px solid var(--pine3);background:#fff;border-radius:0 12px 12px 0;padding:14px 16px;box-shadow:var(--shadow)}
+  .road:nth-child(2){border-left-color:var(--gold)}.road:nth-child(3){border-left-color:var(--blue)}
+  .road .phase{font-size:12px;font-weight:900;color:var(--gold);letter-spacing:.5px}
+  .road h3{margin:5px 0 8px;font-size:15px}
+  .road p,.road li{font-size:12.4px;color:#33403a}.road ul{padding-left:18px;margin-top:7px}
 </style>
 </head>
 <body>
@@ -197,6 +215,7 @@ code{background:var(--grey-bg);padding:1px 6px;border-radius:5px;font-size:11.5p
       <button data-route="leads"><span class="ico">◎</span>客户池</button>
       <button data-route="persona"><span class="ico">☷</span>用户画像</button>
       <button data-route="demand"><span class="ico">≡</span>需求池</button>
+      <button data-route="channels"><span class="ico">⌁</span>渠道接入</button>
       <button data-route="products"><span class="ico">❖</span>产品知识库</button>
       <button data-route="match"><span class="ico">⇄</span>智能匹配</button>
       <button data-route="sequence"><span class="ico">↝</span>触达序列</button>
@@ -231,6 +250,7 @@ const TITLES={overview:['增长总览','采集 → 通道 → 分层 → 匹配 
  leads:['客户池','核心 B / 泛 B / 培育分池，人工分层优先于机器评分'],
  persona:['用户画像','按市场、通道、渠道与需求标签聚合；人机分歧双标签保留'],
  demand:['需求池','客户表达的品类、认证、OEM、礼赠、餐饮需求与社媒信号'],
+ channels:['渠道接入','官方 API、广告线索、第三方连接器与人工审批外联的统一接入台账'],
  products:['产品知识库','来自 28 页产品册的结构化 SKU；认证/MOQ/OEM 未证实前禁止 AI 承诺'],
  match:['智能匹配','需求标签 + BM25 产品检索 + 能力缺口与澄清问题'],
  sequence:['触达序列','不同池/通道的节奏、熔断与回信路由；验证期全部人工放行']};
@@ -514,6 +534,84 @@ function viewDemand(){
       ${x.url?`<a class="btn ghost" style="padding:5px 12px;font-size:12px" href="${esc(x.url)}" target="_blank" rel="noopener">查看来源 ↗</a>`:''}
     </div></div>`).join('')||'<div class="empty">暂无需求</div>'}`;
 }
+function channelCard(c){
+  const env=(c.env||[]).map(k=>`<span class="env-code">${esc(k)}</span>`).join('');
+  const docs=safeUrl(c.docs_url);
+  const statusCls=c.configured?'green':(c.priority==='P0'?'gold':'blue');
+  return `<div class="chan">
+    <div class="chan-head">
+      <div class="chan-title">${esc(c.name)}</div>
+      <div class="chan-tags">
+        <span class="chip ${c.priority==='P0'?'green':(c.priority==='P1'?'blue':'gold')}">${esc(c.priority||'-')}</span>
+        <span class="chip ${statusCls}">${c.configured?'已配置环境变量':esc(c.status_label||c.status||'待评估')}</span>
+      </div>
+    </div>
+    <div class="use"><b>品小满用法：</b>${esc((c.use_cases||[]).join('；'))}</div>
+    <div><h4>官方能力范围内</h4><ul>${(c.can||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div><h4>限制 / 不能做</h4><ul>${(c.cannot||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="meta">
+      <div><b>接入方式：</b>${esc(c.auth_mode||'-')} · ${esc(c.adapter||'待接入')}</div>
+      ${env?`<div style="margin-top:5px"><b>所需变量：</b>${env}</div>`:''}
+      ${docs?`<div style="margin-top:7px"><a href="${esc(docs)}" target="_blank" rel="noopener">官方文档 ↗</a></div>`:''}
+    </div>
+  </div>`;
+}
+function viewChannels(){
+  const reg=D.social_channels||{};
+  const chans=reg.channels||[];
+  const third=reg.third_party||[];
+  const phases=reg.rollout||[];
+  const configured=chans.filter(c=>c.configured).length;
+  const p0=chans.filter(c=>c.priority==='P0').length;
+  const radarEntries=Object.entries(D.radar_health||{});
+  const radarOk=radarEntries.filter(([,v])=>v&&v.ok).length;
+  return `
+  <div class="alert amber"><b>当前打通方式：</b>渠道注册表、社媒证据包和公开雷达结果由 <code>build_platform_data.py</code> 统一生成到 <code>data.js</code>；线上页面是<b>构建时快照</b>，不是浏览器直连各社媒 API。密钥只放在本地 <code>.env</code>、n8n 或服务端 Secret，不进入前端。</div>
+  <div class="grid g4">
+    <div class="card kpi"><div class="label">登记渠道</div><div class="num">${chans.length}</div><div class="delta">P0 优先源 ${p0} 个</div></div>
+    <div class="card kpi"><div class="label">已配置 Key</div><div class="num">${configured}</div><div class="delta">仅显示布尔状态，不显示密钥</div></div>
+    <div class="card kpi"><div class="label">公开雷达源</div><div class="num">${radarEntries.length}</div><div class="delta">成功 ${radarOk} · 信号 ${D.kpi.radar_signals||0}</div></div>
+    <div class="card kpi gold"><div class="label">自动外发</div><div class="num">0</div><div class="delta">私信/邮件/表单均需人工审批</div></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>接入路线 <span class="hint">先证明能找到并追溯真实信号，再做广告线索和人工建联</span></h3>
+    <div class="road-grid">${phases.map(p=>`<div class="road">
+      <div class="phase">${esc(p.phase)}</div><h3>${esc(p.goal)}</h3>
+      <p><b>验收：</b>${esc(p.exit_criteria)}</p>
+    </div>`).join('')}</div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>统一证据字段 <span class="hint">所有渠道进入客户池前必须满足</span></h3>
+    <div>${(reg.evidence_contract||[]).map(x=>chip(x,'blue')).join('')}</div>
+    <p style="margin-top:10px;font-size:12.5px;color:var(--muted)">${esc(reg.principle||'')}</p>
+  </div>
+
+  <h3 style="margin:18px 0 10px;color:var(--pine)">平台 API 台账（${chans.length}）</h3>
+  <div class="chan-grid">${chans.map(channelCard).join('')}</div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>第三方节点 / 开源组件评估</h3>
+    <div class="chan-grid">${third.map(x=>`<div class="chan">
+      <div class="chan-title">${esc(x.name)}</div>
+      <div style="font-size:12.4px"><b>可参考：</b>${esc(x.purpose)}</div>
+      <div class="warn">风险：${esc(x.risk)}</div>
+      ${safeUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">项目地址 ↗</a>`:''}
+    </div>`).join('')}</div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>后端数据刷新命令</h3>
+    <p style="font-size:12.6px;line-height:1.8">
+      <code>python scripts/social_radar.py</code> 拉取公开雷达信号；
+      <code>python scripts/extract_source_evidence.py --xlsx 原始表.xlsx</code> 抽取人工研究证据；
+      <code>python scripts/match_products.py</code> 重算产品匹配；
+      <code>python scripts/build_platform_data.py</code> 重建本页面数据。
+    </p>
+    <p style="font-size:12.3px;color:var(--muted)">YouTube/Reddit/Meta/LinkedIn 等官方连接器需要对应 Key、OAuth 或应用审核；未完成前，页面不会把规划中的能力显示成“已实时连通”。</p>
+  </div>`;
+}
 function viewProducts(){
   const p=D.products,b=p.brand,c=p.compliance||{};
   const seriesCls={NEWBLE_06:'',MINI_MAX:'gold',YOUNG:'young'};
@@ -597,7 +695,7 @@ function viewSequence(){
       <div class="body"><b>Subject:</b> ${esc(t.subject||'')}\n\n${esc(t.body||'')}</div></details>`).join('')}
   </div>`;
 }
-const VIEWS={overview:viewOverview,leads:viewLeads,persona:viewPersona,demand:viewDemand,products:viewProducts,match:viewMatch,sequence:viewSequence};
+const VIEWS={overview:viewOverview,leads:viewLeads,persona:viewPersona,demand:viewDemand,channels:viewChannels,products:viewProducts,match:viewMatch,sequence:viewSequence};
 function render(){
   $('#pageTitle').textContent=TITLES[state.route][0];
   $('#pageSub').textContent=TITLES[state.route][1];
