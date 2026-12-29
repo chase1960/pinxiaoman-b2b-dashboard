@@ -159,6 +159,33 @@ details.tpl .body{padding:0 0 14px;white-space:pre-wrap;font-size:12.3px;color:#
 .toast.show{opacity:1}
 code{background:var(--grey-bg);padding:1px 6px;border-radius:5px;font-size:11.5px}
 @media(max-width:820px){.app{flex-direction:column}.side{width:100%;height:auto;position:static}.nav{flex-direction:row;overflow-x:auto}.main{padding:16px}}
+  .why-line{margin:9px 0 4px;font-size:13px;line-height:1.55;color:#294d64}
+  .why-line b{color:var(--pine)}
+  .source-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .src-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800;background:#eef6fc;border:1px solid #cfe2f0;color:#24506b}
+  .src-chip.direct{background:#e7f6ed;border-color:#b9e0c9;color:#17613f}
+  .src-chip.back{background:#f4f1e8;border-color:#ddd4bd;color:#6f6039}
+  .mini-evidence{margin-top:9px;padding:9px 11px;border-left:3px solid #c79a3a;background:#fbf7ec;border-radius:0 9px 9px 0;font-size:12.3px;line-height:1.5;color:#4d4636}
+  .mini-evidence a{font-weight:900;color:#1769aa;text-decoration:none;margin-left:6px;white-space:nowrap}
+  .link-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px;font-size:12px}
+  .link-row a{color:#1769aa;font-weight:900;text-decoration:none}
+  .ana-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0 12px}
+  .ana-cell{background:#f4f9fd;border:1px solid #d8e8f3;border-radius:11px;padding:9px 10px;font-size:12.2px;line-height:1.45}
+  .ana-cell label{display:block;font-size:10.5px;letter-spacing:.6px;color:#6b8497;font-weight:900;margin-bottom:4px}
+  .reason-list{margin:6px 0 10px;padding-left:18px;font-size:12.5px;line-height:1.55;color:#294d64}
+  .reason-list li{margin:4px 0}
+  .score-row{display:grid;grid-template-columns:118px 1fr 34px;gap:8px;align-items:center;margin:6px 0;font-size:11.5px;color:#365b73}
+  .score-track{height:7px;border-radius:99px;background:#dcebf6;overflow:hidden}.score-fill{height:100%;background:linear-gradient(90deg,#125a96,#45a6e7)}
+  .ev-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  .ev-item{border:1px solid #dce8f0;background:#fff;border-radius:11px;padding:9px 10px}
+  .ev-head{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:11.5px;margin-bottom:5px}
+  .ev-head b{color:#0b3b66}.ev-type{padding:2px 7px;border-radius:999px;background:#e7f0f7;color:#315b76;font-weight:900}
+  .ev-date{color:#8a9aa6}.ev-item p{font-size:12.3px;line-height:1.55;color:#334e60;margin:0}
+  .ev-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:7px;font-size:11.8px}
+  .ev-links a{color:#1769aa;font-weight:900;text-decoration:none}
+  .audit-banner{border:1px solid #d6e5ef;background:linear-gradient(180deg,#f7fbff,#edf6fc);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:12.5px;line-height:1.55;color:#365b73}
+  .audit-banner b{color:#0b3b66}
+  .audit-stats{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
 </style>
 </head>
 <body>
@@ -207,7 +234,7 @@ const TITLES={overview:['增长总览','采集 → 通道 → 分层 → 匹配 
  products:['产品知识库','来自 28 页产品册的结构化 SKU；认证/MOQ/OEM 未证实前禁止 AI 承诺'],
  match:['智能匹配','需求标签 + BM25 产品检索 + 能力缺口与澄清问题'],
  sequence:['触达序列','不同池/通道的节奏、熔断与回信路由；验证期全部人工放行']};
-const state={route:'overview',pool:'core_b',q:'',country:'ALL',matchId:null,demandType:'ALL'};
+const state={route:'overview',pool:'core_b',q:'',country:'ALL',platform:'ALL',matchId:null,demandType:'ALL'};
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800);}
 function bars(obj){
   const e=Object.entries(obj||{}).filter(([k,v])=>k&&v).sort((a,b)=>b[1]-a[1]).slice(0,10);
@@ -219,6 +246,58 @@ function bars(obj){
 function chip(t,cls){return `<span class="chip ${cls||''}">${esc(t)}</span>`;}
 function gradeBadges(l){return `<span class="badge b${l.human_grade||'C'}">人 ${esc(l.human_grade||'-')}</span>
   <span class="badge bm" title="机器评分">机 ${esc(l.machine_grade||'-')}${l.score?(' · '+l.score):''}</span>`;}
+function safeUrl(u){const s=String(u||'').trim();return /^https?:\/\//i.test(s)?s:'';}
+function linkBtn(u,label){const x=safeUrl(u);return x?`<a href="${esc(x)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${label} ↗</a>`:'';}
+function evidenceCounts(l){
+  const ev=l.evidence_items||[];
+  const direct=ev.filter(e=>['直接内容','平台公告或案例','官网嵌帖'].includes(e.type)).length;
+  const back=ev.filter(e=>e.type==='官网反链').length;
+  return {total:ev.length,direct,back};
+}
+function evidencePreview(l){
+  const ev=l.evidence_items||[];
+  if(!ev.length)return '<div class="mini-evidence">原始表未保留可点击社媒证据；需人工补录来源。</div>';
+  const e=ev.find(x=>['直接内容','平台公告或案例','官网嵌帖','社区提及','搜索索引'].includes(x.type))||ev[0];
+  const u=safeUrl(e.social_url||e.verification_url);
+  return `<div class="mini-evidence"><b>${esc(e.platform||'来源')} · ${esc(e.type||'证据')}</b>：${esc(e.note||'')}${u?`<a href="${esc(u)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">查看原文</a>`:''}</div>`;
+}
+function scoreBreakdown(l){
+  const sb=l.score_breakdown||{};
+  const entries=Object.entries(sb).filter(([,v])=>typeof v==='number');
+  if(!entries.length)return '';
+  const max=Math.max(10,...entries.map(([,v])=>v));
+  return `<h4>机器评分依据</h4>${entries.map(([k,v])=>`<div class="score-row"><span>${esc(k)}</span><div class="score-track"><div class="score-fill" style="width:${Math.round(v/max*100)}%"></div></div><b>${v}</b></div>`).join('')}`;
+}
+function analysisBlock(l){
+  const a=l.analysis||{};
+  const sum=a.evidence_summary||evidenceCounts(l);
+  const reasons=a.reasons||[];
+  const risks=a.risks||[];
+  return `<div class="ana-grid">
+    <div class="ana-cell"><label>客户类型 / ICP</label>${esc(a.icp||'人工分层 '+l.human_grade)}</div>
+    <div class="ana-cell"><label>当前判断阶段</label>${esc(a.intent_stage||l.signals||'待人工核验')}</div>
+    <div class="ana-cell"><label>可达方式</label>${esc(a.reachability||l.channel||'-')}</div>
+    <div class="ana-cell"><label>证据结构</label>共 ${sum.total||0} 条；直接内容 ${sum.direct||0}、官网反链 ${sum.backlink||sum.back||0}</div>
+  </div>
+  ${reasons.length?`<h4>为什么入选</h4><ul class="reason-list">${reasons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  ${risks.length?`<h4>不能过度推断的点</h4><ul class="reason-list">${risks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`;
+}
+function evidenceTimeline(l){
+  const ev=l.evidence_items||[];
+  if(!ev.length)return '<div class="empty">暂无结构化社媒证据。</div>';
+  return `<div class="ev-list">${ev.map(e=>{
+    const su=safeUrl(e.social_url), vu=safeUrl(e.verification_url);
+    const same=su&&vu&&su===vu;
+    return `<div class="ev-item">
+      <div class="ev-head"><b>${esc(e.platform||'未标注平台')}</b><span class="ev-type">${esc(e.type||'证据')}</span><span class="ev-date">${esc(e.date_text||'未标注日期')}</span></div>
+      <p>${esc(e.note||'')}</p>
+      <div class="ev-links">
+        ${su?`<a href="${esc(su)}" target="_blank" rel="noopener">${e.type==='官网反链'?'社媒入口':'社媒原文'} ↗</a>`:''}
+        ${vu&&!same?`<a href="${esc(vu)}" target="_blank" rel="noopener">核验来源 ↗</a>`:''}
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
 function countryOptions(selected){
   const cs=Object.keys(D.distributions.country||{}).sort();
   return `<option value="ALL">全部国家</option>`+cs.map(c=>`<option value="${c}" ${c===selected?'selected':''}>${c}</option>`).join('');
@@ -279,14 +358,30 @@ function leadCard(l){
       <div style="font-size:11.5px">${(m.reasons||[]).map(r=>chip(r,'green')).join('')}</div>
       ${(m.spec_warnings||[]).map(w=>`<div class="warn">⚠ ${esc(w)}</div>`).join('')}
     </div>`).join('') || '<div class="empty">无强匹配，需人工澄清品类</div>';
+  const ec=evidenceCounts(l);
+  const platforms=(l.platforms||[]).slice(0,8);
+  const moreP=(l.platforms||[]).length-platforms.length;
   return `<div class="lead" data-lead="${esc(l.id)}">
     <div class="lead-head" data-toggle="${esc(l.id)}">
-      <div>
+      <div style="min-width:0;flex:1">
         <div class="lead-title">${esc(l.company)} <span style="color:var(--muted);font-weight:400;font-size:12px">${esc(l.id)} · ${esc(l.country||'')}</span></div>
         <div class="lead-meta">
-          <span>通道：${esc(l.channel)} ${l.email?('· '+esc(l.email)):(l.contact_url?'· 表单/联系页':'')}</span>
+          <span>触达通道：${esc(l.channel)} ${l.email?('· '+esc(l.email)):(l.contact_url?'· 表单/联系页':'')}</span>
           <span>策略：${esc(l.strategy_name||l.strategy_id||'-')}</span>
-          ${l.website?`<a href="${esc(String(l.website).startsWith('http')?l.website:'https://'+l.website)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">官网 ↗</a>`:''}
+        </div>
+        <div class="why-line"><b>为什么入选：</b>${esc(l.signals||l.angle||'原始表未填写业务信号，需人工核验。')}</div>
+        <div class="source-pills">
+          ${platforms.map(p=>`<span class="src-chip">${esc(p)}</span>`).join('')}
+          ${moreP>0?`<span class="src-chip">+${moreP}</span>`:''}
+          <span class="src-chip direct">证据 ${ec.total} · 直接 ${ec.direct}</span>
+          <span class="src-chip back">反链 ${ec.back}</span>
+        </div>
+        ${evidencePreview(l)}
+        <div class="link-row">
+          ${linkBtn(l.website,'官网')}
+          ${linkBtn(l.business_evidence_url||l.evidence_url,'业务依据')}
+          ${linkBtn(l.contact_url,'联系/表单')}
+          ${linkBtn(l.sample_social_url,'示例社媒')}
         </div>
       </div>
       <div class="lead-right">${gradeBadges(l)}<span class="urg ${l.urgency}">${{high:'高优先',medium:'中',low:'低'}[l.urgency]}</span></div>
@@ -294,12 +389,19 @@ function leadCard(l){
     <div class="lead-body">
       <div class="lb-grid">
         <div class="lb-block">
-          <h4>客户信号与判断</h4><p>${esc(l.signals||'')}</p>
-          <h4>切入角度</h4><p>${esc(l.angle||'')}</p>
-          <h4>下一步（系统建议）</h4><p>${esc(l.next_step||'')}</p>
-          <h4>需求标签</h4><div>${(l.demand_types||[]).map(t=>chip(t,'blue')).join('')}${(l.platforms||[]).map(p=>chip(p)).join('')}</div>
+          <h4>客户分析</h4>
+          ${analysisBlock(l)}
+          ${scoreBreakdown(l)}
+          <h4>原始业务记录</h4>
+          <p><b>公开信号：</b>${esc(l.signals||'')}</p>
+          <p><b>切入限制：</b>${esc(l.angle||'')}</p>
+          <p><b>入口用途：</b>${esc(l.page_purpose||'')}</p>
+          <p><b>建议下一步：</b>${esc(l.next_step||'')}</p>
+          <h4>需求标签</h4><div>${(l.demand_types||[]).map(t=>chip(t,'blue')).join('')}</div>
           ${(l.questions||[]).length?`<h4>沟通中要澄清</h4>${l.questions.map(q=>`<div class="q">？ ${esc(q)}</div>`).join('')}`:''}
           ${(l.gaps||[]).map(g=>`<div class="gap">⛔ ${esc(g)}</div>`).join('')}
+          <h4>原始社媒/官网证据（${(l.evidence_items||[]).length}）</h4>
+          ${evidenceTimeline(l)}
         </div>
         <div class="lb-block">
           <h4>产品匹配（知识库）</h4>${ms}
@@ -316,18 +418,54 @@ function leadCard(l){
     </div>
   </div>`;
 }
+function sourceAuditBanner(){
+  const a=D.source_audit||{};
+  if(!a || !a.lead_count)return '';
+  const stats=[
+    `主表 ${a.lead_count} 家`,
+    `原始证据 ${a.evidence_count||0} 条`,
+    `覆盖 ${a.lead_with_evidence||0} 家`,
+    `直接内容/公告/嵌帖 ${a.direct_content_count||0}`,
+    `官网反链 ${a.website_backlink_count||0}`,
+    `可识别日期 ${a.known_date_count||0}`,
+  ];
+  const platforms=Object.entries(a.platforms||{}).map(([k,v])=>`${esc(k)} ${v}`).join(' · ');
+  return `<div class="audit-banner">
+    <b>数据来源与可追溯口径：</b>${esc(a.source_file||'本地研究表')}；${platforms}
+    <div class="audit-stats">${stats.map(x=>chip(x,'blue')).join('')}</div>
+    <ul style="margin:6px 0 0;padding-left:18px">${(a.interpretation||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  </div>`;
+}
+function leadSearchText(l){
+  const ev=(l.evidence_items||[]).map(e=>`${e.platform} ${e.type} ${e.note} ${e.date_text} ${e.social_url} ${e.verification_url}`).join(' ');
+  const a=l.analysis||{};
+  const ana=[a.icp,a.intent_stage,a.reachability,(a.reasons||[]).join(' '),(a.risks||[]).join(' ')].join(' ');
+  return [l.id,l.company,l.email,l.signals,l.angle,l.next_step,l.page_purpose,l.country,(l.platforms||[]).join(' '),ev,ana].join(' ').toLowerCase();
+}
+function platformOptions(selected){
+  const a=D.source_audit||{};
+  const platforms=Object.keys(a.platforms||D.distributions.platform||{});
+  return `<option value="ALL">全部社媒渠道</option>`+platforms.map(c=>`<option value="${esc(c)}" ${c===selected?'selected':''}>${esc(c)}</option>`).join('');
+}
 function viewLeads(){
   const list=D.pools[state.pool]||[];
   const q=state.q.trim().toLowerCase();
-  const filtered=list.filter(l=>(state.country==='ALL'||l.country===state.country)&&
-    (!q||[l.company,l.email,l.signals,l.angle,l.id].join(' ').toLowerCase().includes(q)));
+  const filtered=list.filter(l=>{
+    const countryOk=state.country==='ALL'||l.country===state.country;
+    const platformOk=state.platform==='ALL'||(l.platforms||[]).includes(state.platform)||(l.evidence_items||[]).some(e=>e.platform===state.platform);
+    const qOk=!q||leadSearchText(l).includes(q);
+    return countryOk&&platformOk&&qOk;
+  });
   const tabs=[['core_b','核心 B'],['pan_b','泛 B'],['nurture','培育/暂缓']];
   return `
   <div class="tabs">${tabs.map(([k,n])=>`<button data-pool="${k}" class="${state.pool===k?'on':''}">${n}<span class="n">${(D.pools[k]||[]).length}</span></button>`).join('')}</div>
+  ${sourceAuditBanner()}
   <div class="controls">
-    <input type="search" id="q" placeholder="搜索公司 / 邮箱 / 信号…" value="${esc(state.q)}">
+    <input type="search" id="q" placeholder="搜索公司、原始发布内容、需求、链接、平台…" value="${esc(state.q)}">
     <select id="country">${countryOptions(state.country)}</select>
+    <select id="platform">${platformOptions(state.platform)}</select>
   </div>
+  <div class="alert">当前为<b>人工研究快照 + 规则评分</b>结果；机器分仅用于排序，A/B/C 以人工核验为准。点击客户卡片可查看原始信号、证据链接、评分依据、风险与建议动作。验证期所有邮件/表单/私信均需业务员确认后发送。</div>
   <div>${filtered.length?filtered.map(leadCard).join(''):'<div class="empty">当前筛选下没有线索</div>'}</div>`;
 }
 function viewPersona(){
@@ -491,11 +629,24 @@ $('#app').addEventListener('input',e=>{if(e.target.id==='q'){state.q=e.target.va
   render();const q=$('#q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}});
 $('#app').addEventListener('change',e=>{
   if(e.target.id==='country'){state.country=e.target.value;render();}
+  if(e.target.id==='platform'){state.platform=e.target.value;render();}
   if(e.target.id==='dtype'){state.demandType=e.target.value;render();}
   if(e.target.id==='matchSel'){state.matchId=e.target.value;render();}
 });
 const initial=location.hash.replace('#','');if(VIEWS[initial])state.route=initial;
+const openLeadId=new URLSearchParams(location.search).get('lead');
+if(openLeadId){
+  state.route='leads';
+  const target=(D.leads||[]).find(x=>x.id===openLeadId);
+  if(target)state.pool=target.human_grade==='A'?'core_b':(target.human_grade==='B'?'pan_b':'nurture');
+}
 render();
+if(openLeadId){
+  setTimeout(()=>{
+    const head=document.querySelector(`[data-lead="${CSS.escape(openLeadId)}"] [data-toggle]`);
+    if(head){head.click();head.closest('.lead').scrollIntoView({block:'start'});}
+  },120);
+}
 })();
 </script>
 </body>
